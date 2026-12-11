@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐变量｜穿戴核对回放</title>
+<style>
+:root { color-scheme: light; --paper: #f4f6f0; --ink: #142b2a; --muted: #465c56; --line: #c8d4cb; --accent: #12483c; font: 16px/1.55 Inter, "Microsoft YaHei UI", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { max-width: 920px; margin: auto; padding: clamp(20px, 5vw, 56px); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.65rem, 8vw, 4.2rem); line-height: 1; font-weight: 750; letter-spacing: -.035em; }
+h2 { font-size: 1.07rem; margin-bottom: 8px; }
+h3 { color: var(--muted); font-size: .82rem; margin-bottom: 5px; }
+header { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: end; margin-bottom: 24px; }
+header p { margin-top: 9px; color: var(--muted); }
+.tag { background: #e2e9dd; padding: 4px 10px; border-radius: 6px; font-size: .83rem; }
+.controls { padding: 16px 0 20px; display: flex; flex-wrap: wrap; gap: 14px 22px; }
+.controls label { display: flex; gap: 8px; align-items: center; }
+button, select { font: inherit; color: inherit; background: white; border: 1px solid var(--line); border-radius: 7px; padding: 8px 11px; }
+button { cursor: pointer; }
+button:hover:not(:disabled):not([aria-pressed=true]) { background: #e3ede3; }
+button:disabled { opacity: .47; cursor: default; }
+button[aria-pressed=true] { background: var(--accent); color: white; border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #966600; outline-offset: 2px; }
+.tabs, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.card { border: 1px solid var(--line); border-radius: 9px; padding: 14px; background: #fbfcf9; }
+.card strong { display: block; font-size: 1.08rem; margin-bottom: 5px; }
+.card p { font-size: .9rem; color: var(--muted); }
+.result { background: #163e37; color: #fff; border-radius: 10px; padding: 19px; min-height: 114px; margin-bottom: 14px; }
+.result p { color: #d5e6dd; }
+.actions { margin-bottom: 16px; }
+.context-review { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; margin-bottom: 14px; background: #fbfcf9; }
+.context-review summary { cursor: pointer; font-weight: 650; }
+.context-review p { margin: 8px 0; }
+.context-review label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.context-review ul { margin: 8px 0; padding-left: 20px; }
+.context-review .answer { margin-top: 10px; }
+.activity-picks { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 10px 0; }
+.activity-pick p { margin: 3px 0 0; }
+.activity-pick.active-pick { border-color: #568475; }
+.activity-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+small { color: var(--muted); display: block; }
+@media(max-width:620px) { .evidence { grid-template-columns: 1fr; } .card { padding: 11px 14px; } }
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>隐变量</h1><p>穿戴线索核对回放</p></div><span class="tag">合成数据</span></header>
+<section aria-label="选择回放场景">
+<div class="tabs">
+<button type="button" data-scenario="after_exercise">运动恢复</button>
+<button type="button" data-scenario="while_resting" aria-pressed="true">静坐偏离</button>
+<button type="button" data-scenario="missing_signal">佩戴未知</button>
+</div>
+<div class="controls">
+<label>关系阶段 <select id="level"><option value="new">初次互动</option><option value="familiar">已有互动</option></select></label>
+<label><input id="quiet" type="checkbox">安静时段</label>
+<label><input id="enabled" type="checkbox" checked>允许演示核对</label>
+<label><input id="history" type="checkbox">过去三次纠正了静坐线索</label>
+</div>
+</section>
+<section class="evidence" aria-label="决策依据">
+<div class="card"><h3>个人基线</h3><strong id="baseline"></strong><p id="samples"></p></div>
+<div class="card"><h3>MIS 线索核对</h3><strong id="evidence"></strong><p id="corrections"></p></div>
+<div class="card"><h3>RQI 沟通方式</h3><strong id="rqi"></strong><p id="stage"></p></div>
+</section>
+<section class="result" aria-live="polite"><h2 id="decision"></h2><p id="reason"></p><p id="question"></p></section>
+<section class="actions" aria-label="本人反馈">
+<button type="button" data-choice="corrected">线索解读不对</button>
+<button type="button" data-choice="confirmed">愿意回应</button>
+<button type="button" data-choice="deferred">稍后再聊</button>
+<button type="button" data-choice="resumed">重新打开</button>
+<button type="button" data-choice="dismissed">跳过本次</button>
+<button type="button" data-choice="fresh">重置片段</button>
+</section>
+<details class="context-review" id="episode-review">
+  <summary>当时没来得及说，稍后怎样回看？</summary>
+  <p>合成片段的三条穿戴读数在放学前发生，过两分钟才同步。</p>
+  <div class="actions" aria-label="回看片段与更正">
+    <button type="button" data-episode-state="before_sync">同步前</button>
+    <button type="button" data-episode-state="after_sync">同步后</button>
+    <button type="button" data-episode-state="confirm_rest">确认静坐</button>
+    <button type="button" data-episode-state="confirm_recovery">更正为运动恢复</button>
+  </div>
+  <div class="evidence" aria-live="polite">
+    <div class="card"><h3>当时能看到</h3><strong id="episode-original"></strong></div>
+    <div class="card"><h3>现在补齐的记录</h3><strong id="episode-reconstructed"></strong><p id="episode-arrivals"></p></div>
+    <div class="card"><h3>本人确认后</h3><strong id="episode-confirmed"></strong></div>
+  </div>
+</details>
+<details class="context-review" id="context-review">
+  <summary>活动情境不确定时，系统要不要问？</summary>
+  <label>合成读数场景
+    <select id="context-case">
+      <option value="flips">两种解释改变结论</option>
+      <option value="stable_ordinary">两种解释均无持续偏离</option>
+      <option value="stable_elevated">两种解释均持续偏离</option>
+      <option value="missing_reference">运动恢复历史不足</option>
+    </select>
+  </label>
+  <p id="context-samples"></p>
+  <ul id="context-comparisons" aria-label="不同情境下的比较"></ul>
+  <p id="context-verdict" role="status"></p>
+  <div id="context-answers" class="actions answer" aria-label="确认活动情境"></div>
+</details>
+<details class="context-review" id="activity-review">
+  <summary>愿意继续时，怎么选下一步活动？</summary>
+  <div class="activity-controls">
+    <label>所在位置 <select id="activity-context"><option value="home">在家</option><option value="school">在学校</option></select></label>
+    <label>可用时间 <select id="activity-time"><option value="12">12 分钟</option><option value="5">5 分钟</option></select></label>
+    <label><input id="activity-explore" type="checkbox">想看看新尝试</label>
+  </div>
+  <div id="activity-picks" class="activity-picks" aria-label="排序后的活动"></div>
+  <p id="activity-extra" role="status"></p>
+  <p id="activity-feedback-target"></p>
+  <div class="actions" aria-label="为本次样例反馈">
+    <button type="button" data-activity-feedback="unavailable">现在没条件</button>
+    <button type="button" data-activity-feedback="completed_unhelpful">做完没帮助</button>
+    <button type="button" data-activity-feedback="completed_helpful">做完有帮助</button>
+    <button type="button" data-activity-feedback="skipped">先跳过</button>
+    <button type="button" data-activity-feedback="">重置反馈</button>
+  </div>
+</details>
+<small>当前本人自评为「还好」。页面回放由算法预先生成的候选交互，不连接手表或发送提醒。</small>
+</main>
+<script id="replay-data" type="application/json">__REPLAY_DATA__</script>
+<script>
+const byId = id => document.getElementById(id);
+const dataset = JSON.parse(byId("replay-data").textContent);
+const sceneButtons = [...document.querySelectorAll("[data-scenario]")];
+const actionButtons = [...document.querySelectorAll("[data-choice]")];
+const statuses = { sustained_elevation: "持续偏离", no_sustained_elevation: "未见持续偏离", insufficient_evidence: "证据不足" };
+const evidenceLabels = { clarification_candidate: "值得核对", not_evaluated: "暂停核对", ...statuses };
+const reasons = {
+  compare_with_self_report: "本人自评为「还好」，身体线索在当前活动情境中持续偏离。",
+  no_sustained_elevation: "读数接近本人在同类活动中的历史范围。",
+  insufficient_evidence: "当前设备记录不可用。",
+  quiet_period: "处于用户设定的安静时段。",
+  check_in_disabled: "演示核对已关闭，演示反馈也已清除。",
+  already_presented: "该片段已展示过核对，刷新或切回时不重复弹出。",
+  wait_for_user_to_resume: "已搁置，等待本人重新打开。",
+  user_resumed_without_fresh_signal: "本人重新打开了这个片段，当前不引用旧的穿戴读数。",
+  repeated_context_corrections: "同类情境多次被本人纠正，本次保持安静。",
+  already_answered: "本人已经确认或更正，本片段不重复询问。",
+  dismissed_for_episode: "本人已跳过本次核对。"
+};
+const storageKey = "latent-variable-replay-v2";
+let saved = {};
+try { saved = JSON.parse(sessionStorage.getItem(storageKey) || "{}"); } catch {}
+let scenario = Object.hasOwn(dataset.traces, saved.scenario) ? saved.scenario : "while_resting";
+let states = saved.states || {};
+byId("enabled").checked = saved.enabled !== false;
+
+function remember() {
+  try { sessionStorage.setItem(storageKey, JSON.stringify({ scenario, states, enabled: byId("enabled").checked })); } catch {}
+}
+
+function render() {
+  const selection = states[scenario] || "fresh";
+  const level = byId("level").value;
+  const current = dataset.traces[scenario];
+  const key = [scenario, level, +byId("quiet").checked, +byId("history").checked, +byId("enabled").checked, selection].join(":");
+  const decision = dataset.decisions[key];
+  const trace = current.trace;
+  byId("baseline").textContent = trace.reference_bpm === null ? statuses[trace.status] : trace.reference_bpm + " BPM";
+  byId("samples").textContent = trace.reference_bpm === null ? "最新记录没有有效佩戴信号。" : "当前 " + current.samples.join(" / ") + " BPM";
+  byId("evidence").textContent = evidenceLabels[decision.evidence];
+  byId("corrections").textContent = decision.feedback_count ? "同情境有效解释反馈 " + decision.feedback_count + " 次" : "与本人自评及活动情境核对";
+  byId("rqi").textContent = "RQI " + dataset.rqi[level].toFixed(2);
+  byId("stage").textContent = decision.relationship_stage || "当前无需选择问法";
+  byId("decision").textContent = {offer_check_in: "询问一次", resume_check_in: "继续本次核对", stay_silent: "保持安静", defer: "稍后接续"}[decision.action];
+  byId("reason").textContent = reasons[decision.reason];
+  byId("question").textContent = decision.question || "";
+  sceneButtons.forEach(button => button.setAttribute("aria-pressed", button.dataset.scenario === scenario));
+  const showingQuestion = ["offer_check_in", "resume_check_in"].includes(decision.action);
+  if (showingQuestion) {
+    states[scenario] = decision.action === "offer_check_in" ? "offered" : "resumed_receipt";
+  }
+  actionButtons.forEach(button => {
+    const choice = button.dataset.choice;
+    button.disabled = choice === "fresh" ? !states[scenario] :
+      choice === "resumed" ? decision.action !== "defer" :
+      !showingQuestion || (decision.action === "resume_check_in" && choice === "deferred");
+  });
+  remember();
+}
+
+sceneButtons.forEach(button => button.addEventListener("click", () => {
+  scenario = button.dataset.scenario;
+  render();
+}));
+actionButtons.forEach(button => button.addEventListener("click", () => {
+  states[scenario] = button.dataset.choice;
+  render();
+}));
+const contextNames = { rest: "静坐", recovery: "运动恢复", active: "运动中" };
+let contextChoice = null;
+function renderContextReview() {
+  const entry = dataset.context_reviews[byId("context-case").value];
+  const result = entry.review;
+  byId("context-samples").textContent = "同一段读数：" + entry.samples.join(" / ") + " BPM";
+  byId("context-comparisons").replaceChildren(...result.comparisons.map(item => {
+    const line = document.createElement("li");
+    const baseline = item.reference_bpm === null ? "历史不足" : item.reference_bpm + " BPM 的个人基线";
+    line.textContent = contextNames[item.activity] + " · " + baseline + " · " + statuses[item.status];
+    return line;
+  }));
+  const verdict = byId("context-verdict");
+  const answers = byId("context-answers");
+  answers.replaceChildren();
+  if (contextChoice === "skip") {
+    verdict.textContent = "已跳过，保留活动情境不确定。";
+    return;
+  }
+  if (contextChoice && entry.after_answer[contextChoice]) {
+    const confirmed = entry.after_answer[contextChoice];
+    verdict.textContent = "按本人确认的" + contextNames[contextChoice] + "情境重算：" + statuses[confirmed.status] + "。";
+    return;
+  }
+  const allowed = byId("context-review").open && byId("enabled").checked && !byId("quiet").checked;
+  if (result.question && allowed) {
+    verdict.textContent = result.question;
+    const options = [...result.answer_options, "skip"];
+    for (const option of options) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = option === "skip" ? "不确定，先跳过" : contextNames[option];
+      button.addEventListener("click", () => { contextChoice = option; renderContextReview(); });
+      answers.append(button);
+    }
+  } else {
+    verdict.textContent = {
+      context_changes_result: "情境会改变结论，暂不提出活动核对。",
+      insufficient_evidence: "历史或当前数据不足，保留不确定。",
+      sustained_elevation: "两种情境都持续偏高，无需追问活动。",
+      no_sustained_elevation: "两种情境均未见持续偏高，无需追问活动。"
+    }[result.status];
+  }
+}
+
+byId("context-review").addEventListener("toggle", renderContextReview);
+byId("context-case").addEventListener("change", () => {
+  contextChoice = null;
+  renderContextReview();
+});
+["level", "quiet", "history"].forEach(id => byId(id).addEventListener("change", () => {
+  render();
+  renderContextReview();
+}));
+byId("enabled").addEventListener("change", () => {
+  if (!byId("enabled").checked) {
+    states = {};
+    contextChoice = null;
+    byId("history").checked = false;
+  }
+  render();
+  renderContextReview();
+});
+const activityButtons = [...document.querySelectorAll("[data-activity-feedback]")];
+let activityFeedback = "";
+const activityPercent = new Intl.NumberFormat("zh-CN", {style: "percent", maximumFractionDigits: 0});
+const outcomeText = {
+  unavailable: "只更新当下可执行性的估计。",
+  completed_unhelpful: "记录这次做得成，也记录本人觉得没帮助。",
+  completed_helpful: "分别记录完成和本人觉得有帮助。",
+  skipped: "本次跳过，两项估计都不更新。"
+};
+
+function renderActivityRanking() {
+  const key = [byId("activity-context").value, byId("activity-time").value, +byId("activity-explore").checked].join(":");
+  const entry = dataset.activity_rankings[key];
+  const ranking = activityFeedback ? entry.after[activityFeedback] : entry.before;
+  byId("activity-picks").replaceChildren(...ranking.ranked.map((item, index) => {
+    const row = document.createElement("div");
+    row.className = "card activity-pick" + (index === 0 ? " active-pick" : "");
+    const title = document.createElement("strong");
+    title.textContent = (index === 0 ? "首选 · " : "") + item.activity.title;
+    const estimates = document.createElement("p");
+    estimates.textContent = "约需 " + item.activity.minimum_minutes + " 分钟"
+      + " · 可执行 " + activityPercent.format(item.feasibility) + "（" + item.feasibility_count + " 次反馈）"
+      + " · 完成后有帮助 " + activityPercent.format(item.helpfulness_after_completion)
+      + "（" + item.helpfulness_count + " 次评价）";
+    row.append(title, estimates);
+    return row;
+  }));
+  const base = entry.before.ranked.find(item => item.activity.activity_id === entry.featured);
+  const extra = ranking.ranked.find(item => item.activity.activity_id === ranking.exploration_id);
+  byId("activity-extra").textContent = extra ? "可选尝试：" + extra.activity.title + "。该活动尚无帮助体验评价。" : "";
+  byId("activity-feedback-target").textContent =
+    "本次反馈对应「" + base.activity.title + "」。" + (outcomeText[activityFeedback] || "请选择一次模拟反馈。");
+  activityButtons.forEach(button => {
+    button.disabled = button.dataset.activityFeedback === "" && !activityFeedback;
+    button.setAttribute("aria-pressed", Boolean(activityFeedback && button.dataset.activityFeedback === activityFeedback));
+  });
+}
+
+["activity-context", "activity-time", "activity-explore"].forEach(id => byId(id).addEventListener("change", () => {
+  activityFeedback = "";
+  renderActivityRanking();
+}));
+activityButtons.forEach(button => button.addEventListener("click", () => {
+  activityFeedback = button.dataset.activityFeedback;
+  renderActivityRanking();
+}));
+const episodeButtons = [...document.querySelectorAll("[data-episode-state]")];
+let episodeState = "before_sync";
+function renderEpisodeReview() {
+  const authorized = byId("enabled").checked;
+  const opened = byId("episode-review").open;
+  const episode = authorized && opened ? dataset.episode_review.states[episodeState] : null;
+  episodeButtons.forEach(button => {
+    const choice = button.dataset.episodeState;
+    button.disabled = !episode || (choice.startsWith("confirm") && episodeState === "before_sync");
+    button.setAttribute("aria-pressed", Boolean(episode && choice === episodeState));
+  });
+  const labels = {...statuses, context_changes_result: "活动情境会改变结论"};
+  byId("episode-original").textContent = episode ? labels[episode.original.status] : "回看已关闭";
+  byId("episode-reconstructed").textContent = episode ? labels[episode.reconstructed.status] : "回看已关闭";
+  byId("episode-arrivals").textContent = episode ? "新增同步时点 " + episode.late_new_samples + " 个" : "";
+  byId("episode-confirmed").textContent = episode?.confirmed ? labels[episode.confirmed.status] : "尚未确认";
+}
+episodeButtons.forEach(button => button.addEventListener("click", () => {
+  episodeState = button.dataset.episodeState;
+  renderEpisodeReview();
+}));
+byId("episode-review").addEventListener("toggle", renderEpisodeReview);
+byId("enabled").addEventListener("change", () => {
+  if (!byId("enabled").checked) episodeState = "before_sync";
+  renderEpisodeReview();
+});
+render();
+renderContextReview();
+renderActivityRanking();
+renderEpisodeReview();
+</script>
+</body>
+</html>
+

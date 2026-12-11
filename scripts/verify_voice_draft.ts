@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { VoiceDraft } from '../client/src/services/voiceDraft';
+
+const draft = new VoiceDraft();
+draft.edit('我想说：');
+draft.receive({ type: 'partial', text: '今天累' });
+assert.equal(draft.text, '我想说：今天累');
+draft.receive({ type: 'partial', text: '今天很累' });
+assert.equal(draft.text, '我想说：今天很累');
+draft.edit('我想说：今天有点累');
+draft.receive({ type: 'partial', text: '今天很累，想休息' });
+assert.equal(draft.text, '我想说：今天有点累，想休息');
+const first = draft.beginSend();
+assert.equal(draft.text, '');
+draft.receive({ type: 'final', text: '今天很累，想休息。' });
+draft.receive({ type: 'partial', text: '还有一件事' });
+assert.equal(first.text(), '我想说：今天有点累，想休息。');
+first.finish();
+assert.equal(draft.text, '还有一件事');
+const second = draft.beginSend();
+draft.receive({ type: 'final', text: '还有另一件事。' });
+second.finish();
+assert.equal(second.text(), '还有另一件事。');
+assert.equal(draft.text, '');
+draft.receive({ type: 'final', text: '你好' });
+draft.receive({ type: 'final', text: '你好' });
+assert.equal(draft.text, '你好你好', '不同音频段说同样的话不能被误去重');
+
+const proofread = new VoiceDraft();
+const original = proofread.receive({ type: 'partial', text: '最近其中考试' })!;
+proofread.receive({ type: 'partial', text: '最近其中考试让我睡不好' });
+assert.equal(original.apply([{ start: 2, from: '其中', to: '期中' }]), true);
+assert.equal(proofread.text, '最近期中考试让我睡不好');
+const proofreadSend = proofread.beginSend();
+proofread.receive({ type: 'final', text: '最近，其中考试让我睡不好。', reason: 'finalize' });
+proofreadSend.finish();
+assert.equal(proofreadSend.text(), '最近，期中考试让我睡不好。');
+proofread.receive({ type: 'partial', text: '下一条语音' });
+assert.equal(original.apply([{ start: 2, from: '其中', to: '期中' }]), false);
+assert.equal(proofread.text, '下一条语音');
+
+const edited = new VoiceDraft();
+const beforeEdit = edited.receive({ type: 'partial', text: '最近其中考试' })!;
+edited.edit('我想说：最近其中考试');
+assert.equal(beforeEdit.apply([{ start: 2, from: '其中', to: '期中' }]), false);
+edited.receive({ type: 'partial', text: '最近其中考试马上到了' });
+assert.equal(edited.text, '我想说：最近其中考试马上到了');
+
+const revised = new VoiceDraft();
+const beforeRevision = revised.receive({ type: 'partial', text: '最近其中考试' })!;
+revised.receive({ type: 'final', text: '最近期末考试。' });
+assert.equal(beforeRevision.apply([{ start: 2, from: '其中', to: '期中' }]), false);
+assert.equal(revised.text, '最近期末考试。');
+console.log('PASS: draft ownership, send boundaries and anchored voice corrections');

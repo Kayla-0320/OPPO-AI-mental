@@ -1,0 +1,931 @@
+{
+  "episode_review": {
+    "provenance": "synthetic",
+    "states": {
+      "before_sync": {
+        "status": "review_ready",
+        "original": {
+          "status": "insufficient_evidence",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            },
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": null,
+          "answer_options": []
+        },
+        "reconstructed": {
+          "status": "insufficient_evidence",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            },
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": null,
+          "answer_options": []
+        },
+        "confirmed": null,
+        "late_new_samples": 0
+      },
+      "after_sync": {
+        "status": "review_ready",
+        "original": {
+          "status": "insufficient_evidence",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            },
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": null,
+          "answer_options": []
+        },
+        "reconstructed": {
+          "status": "context_changes_result",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "sustained_elevation",
+              "reason": null,
+              "activity": "rest",
+              "reference_windows": 8,
+              "reference_bpm": 75.0,
+              "latest_delta_bpm": 29.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 3
+            },
+            {
+              "provenance": "synthetic",
+              "status": "no_sustained_elevation",
+              "reason": null,
+              "activity": "recovery",
+              "reference_windows": 8,
+              "reference_bpm": 105.0,
+              "latest_delta_bpm": -1.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": "回想一下，那段时间更接近哪个情境？",
+          "answer_options": [
+            "rest",
+            "recovery"
+          ]
+        },
+        "confirmed": null,
+        "late_new_samples": 3
+      },
+      "confirm_rest": {
+        "status": "review_ready",
+        "original": {
+          "status": "insufficient_evidence",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            },
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": null,
+          "answer_options": []
+        },
+        "reconstructed": {
+          "status": "context_changes_result",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "sustained_elevation",
+              "reason": null,
+              "activity": "rest",
+              "reference_windows": 8,
+              "reference_bpm": 75.0,
+              "latest_delta_bpm": 29.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 3
+            },
+            {
+              "provenance": "synthetic",
+              "status": "no_sustained_elevation",
+              "reason": null,
+              "activity": "recovery",
+              "reference_windows": 8,
+              "reference_bpm": 105.0,
+              "latest_delta_bpm": -1.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": "回想一下，那段时间更接近哪个情境？",
+          "answer_options": [
+            "rest",
+            "recovery"
+          ]
+        },
+        "confirmed": {
+          "status": "sustained_elevation",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "sustained_elevation",
+              "reason": null,
+              "activity": "rest",
+              "reference_windows": 8,
+              "reference_bpm": 75.0,
+              "latest_delta_bpm": 29.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 3
+            }
+          ],
+          "question": null,
+          "answer_options": []
+        },
+        "late_new_samples": 3
+      },
+      "confirm_recovery": {
+        "status": "review_ready",
+        "original": {
+          "status": "insufficient_evidence",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            },
+            {
+              "provenance": "synthetic",
+              "status": "insufficient_evidence",
+              "reason": "no_recent_sample",
+              "activity": null,
+              "reference_windows": 0,
+              "reference_bpm": null,
+              "latest_delta_bpm": null,
+              "contiguous_samples": 0,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": null,
+          "answer_options": []
+        },
+        "reconstructed": {
+          "status": "context_changes_result",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "sustained_elevation",
+              "reason": null,
+              "activity": "rest",
+              "reference_windows": 8,
+              "reference_bpm": 75.0,
+              "latest_delta_bpm": 29.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 3
+            },
+            {
+              "provenance": "synthetic",
+              "status": "no_sustained_elevation",
+              "reason": null,
+              "activity": "recovery",
+              "reference_windows": 8,
+              "reference_bpm": 105.0,
+              "latest_delta_bpm": -1.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": "回想一下，那段时间更接近哪个情境？",
+          "answer_options": [
+            "rest",
+            "recovery"
+          ]
+        },
+        "confirmed": {
+          "status": "no_sustained_elevation",
+          "comparisons": [
+            {
+              "provenance": "synthetic",
+              "status": "no_sustained_elevation",
+              "reason": null,
+              "activity": "recovery",
+              "reference_windows": 8,
+              "reference_bpm": 105.0,
+              "latest_delta_bpm": -1.0,
+              "contiguous_samples": 3,
+              "consecutive_elevated": 0
+            }
+          ],
+          "question": null,
+          "answer_options": []
+        },
+        "late_new_samples": 3
+      }
+    }
+  },
+  "episode_check_ins": {
+    "before_sync:new:calm": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "before_sync:new:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "before_sync:new:not_shared": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "before_sync:familiar:calm": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "before_sync:familiar:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "before_sync:familiar:not_shared": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "after_sync:new:calm": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "after_sync:new:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "after_sync:new:not_shared": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "after_sync:familiar:calm": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "after_sync:familiar:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "after_sync:familiar:not_shared": {
+      "action": "stay_silent",
+      "reason": "insufficient_evidence",
+      "evidence": "insufficient_evidence",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_rest:new:calm": {
+      "action": "offer_check_in",
+      "reason": "compare_with_self_report",
+      "evidence": "clarification_candidate",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": "陌生期",
+      "question": "现在想做一次简短的状态确认吗？也可以跳过。"
+    },
+    "confirm_rest:new:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_rest:new:not_shared": {
+      "action": "stay_silent",
+      "reason": "no_confirmed_self_report",
+      "evidence": "no_confirmed_self_report",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_rest:familiar:calm": {
+      "action": "offer_check_in",
+      "reason": "compare_with_self_report",
+      "evidence": "clarification_candidate",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": "信任期",
+      "question": "你想聊聊刚才发生了什么，还是先放一放？"
+    },
+    "confirm_rest:familiar:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_rest:familiar:not_shared": {
+      "action": "stay_silent",
+      "reason": "no_confirmed_self_report",
+      "evidence": "no_confirmed_self_report",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_recovery:new:calm": {
+      "action": "stay_silent",
+      "reason": "no_sustained_elevation",
+      "evidence": "no_sustained_elevation",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_recovery:new:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_recovery:new:not_shared": {
+      "action": "stay_silent",
+      "reason": "no_sustained_elevation",
+      "evidence": "no_sustained_elevation",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_recovery:familiar:calm": {
+      "action": "stay_silent",
+      "reason": "no_sustained_elevation",
+      "evidence": "no_sustained_elevation",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_recovery:familiar:wants_support": {
+      "action": "user_led_support",
+      "reason": "explicit_self_report",
+      "evidence": "support_requested",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    },
+    "confirm_recovery:familiar:not_shared": {
+      "action": "stay_silent",
+      "reason": "no_sustained_elevation",
+      "evidence": "no_sustained_elevation",
+      "feedback_count": 0,
+      "relevance_estimate": null,
+      "relationship_stage": null,
+      "question": null
+    }
+  },
+  "sleep_demo": {
+    "provenance": "synthetic",
+    "duration_minutes": 430
+  },
+  "activity_rankings": {
+    "any": {
+      "home:5:1": [
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.75,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.375,
+          "feasibility_count": 2,
+          "helpfulness_count": 2,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "home:12:1": [
+        {
+          "activity": {
+            "activity_id": "walk",
+            "title": "走一小段路",
+            "minimum_minutes": 8,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.7142857142857143,
+          "helpfulness_after_completion": 0.8333333333333334,
+          "joint_score": 0.5952380952380952,
+          "feasibility_count": 5,
+          "helpfulness_count": 4,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.75,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.375,
+          "feasibility_count": 2,
+          "helpfulness_count": 2,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "draw",
+            "title": "在纸上随手画一会儿",
+            "minimum_minutes": 10,
+            "contexts": [
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "school:5:1": [
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.8,
+          "helpfulness_after_completion": 0.8,
+          "joint_score": 0.6400000000000001,
+          "feasibility_count": 3,
+          "helpfulness_count": 3,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "school:12:1": [
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.8,
+          "helpfulness_after_completion": 0.8,
+          "joint_score": 0.6400000000000001,
+          "feasibility_count": 3,
+          "helpfulness_count": 3,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "walk",
+            "title": "走一小段路",
+            "minimum_minutes": 8,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.16666666666666666,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.08333333333333333,
+          "feasibility_count": 4,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ]
+    },
+    "unwind": {
+      "home:5:1": [
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.75,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.375,
+          "feasibility_count": 2,
+          "helpfulness_count": 2,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "home:12:1": [
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.75,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.375,
+          "feasibility_count": 2,
+          "helpfulness_count": 2,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "draw",
+            "title": "在纸上随手画一会儿",
+            "minimum_minutes": 10,
+            "contexts": [
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "school:5:1": [
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.8,
+          "helpfulness_after_completion": 0.8,
+          "joint_score": 0.6400000000000001,
+          "feasibility_count": 3,
+          "helpfulness_count": 3,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "school:12:1": [
+        {
+          "activity": {
+            "activity_id": "music",
+            "title": "听一首喜欢的歌",
+            "minimum_minutes": 4,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.8,
+          "helpfulness_after_completion": 0.8,
+          "joint_score": 0.6400000000000001,
+          "feasibility_count": 3,
+          "helpfulness_count": 3,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ]
+    },
+    "express": {
+      "home:5:1": [
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "home:12:1": [
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        },
+        {
+          "activity": {
+            "activity_id": "draw",
+            "title": "在纸上随手画一会儿",
+            "minimum_minutes": 10,
+            "contexts": [
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "school:5:1": [
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ],
+      "school:12:1": [
+        {
+          "activity": {
+            "activity_id": "write",
+            "title": "写下一句此刻的感受",
+            "minimum_minutes": 3,
+            "contexts": [
+              "school",
+              "home"
+            ]
+          },
+          "feasibility": 0.5,
+          "helpfulness_after_completion": 0.5,
+          "joint_score": 0.25,
+          "feasibility_count": 0,
+          "helpfulness_count": 0,
+          "willingness_to_repeat": null,
+          "willingness_count": 0
+        }
+      ]
+    }
+  }
+}
